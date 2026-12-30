@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { LignePanier, Produit } from "./types.ts";
 import { ajouterAuPanier, retirerDuPanier, nombreArticles } from "./panier.ts";
 import { Entete } from "./components/Entete.tsx";
+import { BarreFiltres } from "./components/BarreFiltres.tsx";
 import { Catalogue } from "./components/Catalogue.tsx";
 import { Panier } from "./components/Panier.tsx";
 import { catalogue } from "./catalogue.ts";
@@ -32,26 +33,12 @@ export default function App() {
 
       <main className="page">
         <section>
-          <div className="filtres">
-            <input
-              type="search"
-              placeholder="Rechercher un produit"
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-            />
-
-            <select
-              value={categorie}
-              onChange={(e) => setCategorie(e.target.value)}
-            >
-              <option value="toutes">Toutes les catégories</option>
-              <option value="vetements">Vêtements</option>
-              <option value="chaussures">Chaussures</option>
-              <option value="accessoires">Accessoires</option>
-              <option value="maison">Maison</option>
-            </select>
-          </div>
-
+          <BarreFiltres
+            recherche={recherche}
+            categorie={categorie}
+            onRechercheChange={setRecherche}
+            onCategorieChange={setCategorie}
+          />
           <Catalogue produits={produitsAffiches} onAjouter={ajouter} />
         </section>
         <Panier lignes={panier} onRetirer={retirer} />
